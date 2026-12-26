@@ -1,4 +1,4 @@
-# CareerTrack — Job Application Tracking System
+<!-- # CareerTrack — Job Application Tracking System
 
 **CareerTrack** is a full-stack **MERN** (MongoDB, Express.js, React.js, Node.js) web application designed for students and job seekers to organize, track, and analyze their entire job application journey from a single clean SaaS-style dashboard.
 
@@ -400,4 +400,379 @@ Use these concise talking points when walking through CareerTrack in an intervie
 4. **Input Validation & Security Hygiene:**
    - Validation runs on both frontend (instant UX feedback) and backend (security & integrity). `pickApplicationFields` prevents mass-assignment, `escapeRegex` protects search queries from regex injection/ReDoS, `isValidHttpUrl` blocks `javascript:` URLs, and `helmet` + configured `cors` add baseline HTTP protection.
 5. **Frontend State & UX Patterns:**
-   - Custom hooks (`useApplications`, `useDebounce`) keep page components clean and prevent excessive API calls while typing. The Axios interceptor normalizes error payloads so UI components always render clear messages.
+   - Custom hooks (`useApplications`, `useDebounce`) keep page components clean and prevent excessive API calls while typing. The Axios interceptor normalizes error payloads so UI components always render clear messages. -->
+
+
+
+# CareerTrack — Job Application Tracking System
+
+A full-stack MERN application that helps users organize, track, and manage their job applications through a centralized dashboard.
+
+**Project:** CareerTrack  
+**Assessment:** Frigga MERN Stack Technical Assessment  
+**Repository:** https://github.com/yashikapanda/CareerTracker  
+**Status:** Developed and tested manually; deployment planned after submission.
+
+---
+
+## 1. Project Overview
+
+CareerTrack is a job application tracking system developed using the MERN stack (MongoDB, Express.js, React.js, and Node.js).
+
+The application allows users to maintain job application records, monitor their application progress, search and filter opportunities, and view useful statistics through a dashboard.
+
+The main objective is to simplify job application management by providing a single platform to track the complete application process.
+
+## 2. Key Features
+
+### Dashboard
+- Overview of total job applications.
+- Application status statistics.
+- Interview and offer-related metrics.
+- Job application breakdown.
+- Recent application activity.
+- Quick access to application management.
+
+### Application Management
+- Create new job application records.
+- View application details.
+- Update existing applications.
+- Delete applications.
+- Track application status.
+
+### Search and Filtering
+- Search applications.
+- Filter by application status.
+- Filter by job type.
+- Sort application records.
+- Debounced search functionality.
+
+### Additional Features
+- Responsive user interface.
+- Form validation.
+- Toast notifications.
+- Loading and error states.
+- CSV export functionality.
+- Dashboard statistics.
+- MongoDB data persistence.
+
+## 3. Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, Vite, JavaScript |
+| Routing | React Router |
+| Styling | CSS3 |
+| API Communication | Axios |
+| Charts | Recharts |
+| Icons | Lucide React |
+| Backend | Node.js, Express.js |
+| Database | MongoDB |
+| ODM | Mongoose |
+| Security | Helmet, CORS |
+| Development | VS Code, Git, GitHub |
+| AI Development Tools | Google Antigravity, Code0 VS Code Extension |
+
+## 4. Application Screenshots
+
+### Dashboard
+
+The dashboard provides an overview of job applications and their current progress.
+
+![CareerTrack Dashboard](docs/screenshots/dashboard.png)
+
+### Add Application Form
+
+The application form allows users to enter and save details about a job opportunity.
+
+![Add Application Form](docs/screenshots/add-application.png)
+
+## 5. Project Architecture
+
+The project follows a frontend-backend architecture.
+
+```text
+CareerTracker/
+│
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── styles/
+│   │   ├── tests/
+│   │   ├── utils/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   └── package.json
+│
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── tests/
+│   ├── utils/
+│   ├── app.js
+│   ├── server.js
+│   └── package.json
+│
+├── docs/
+│   └── screenshots/
+│       ├── dashboard.png
+│       └── add-application.png
+│
+├── CODE0_ACTIVITY_LOG.md
+├── .gitignore
+└── README.md
+```
+
+### Frontend
+
+The React frontend handles the user interface, navigation, forms, dashboard, search, filtering, and communication with the backend.
+
+### Backend
+
+The Express.js backend provides REST API endpoints, handles requests, validates incoming data, and communicates with MongoDB through Mongoose.
+
+### Database
+
+MongoDB stores job application records. Mongoose defines the application schema and manages database operations.
+
+## 6. How the Application Works
+
+The application follows this general request flow:
+
+```text
+User
+  |
+  v
+React Frontend
+  |
+  v
+Axios API Request
+  |
+  v
+Express.js Backend
+  |
+  v
+Routes and Middleware
+  |
+  v
+Controllers
+  |
+  v
+Mongoose Models
+  |
+  v
+MongoDB Database
+  |
+  v
+JSON Response
+  |
+  v
+React UI Update
+```
+
+For example, when a user adds a job application:
+
+1. The user fills in the application form.
+2. The frontend validates the entered information.
+3. Axios sends a POST request to the backend.
+4. Express processes the request.
+5. Mongoose saves the record in MongoDB.
+6. The backend returns a response.
+7. The frontend updates the interface and displays a notification.
+
+## 7. API Endpoints
+
+Base URL: `http://localhost:5000`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Check API health |
+| GET | `/api/applications` | Retrieve applications |
+| GET | `/api/applications/stats` | Retrieve dashboard statistics |
+| GET | `/api/applications/:id` | Retrieve a specific application |
+| POST | `/api/applications` | Create an application |
+| PUT | `/api/applications/:id` | Update an application |
+| DELETE | `/api/applications/:id` | Delete an application |
+
+The application also supports query parameters for searching, filtering, and sorting application records.
+
+## 8. Installation and Setup
+
+### Prerequisites
+
+- Node.js and npm
+- MongoDB Atlas account or local MongoDB installation
+- Git
+
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/yashikapanda/CareerTracker.git
+cd CareerTracker
+```
+
+### Step 2: Install backend dependencies
+
+```bash
+cd server
+npm install
+```
+
+### Step 3: Configure backend environment variables
+
+Create a `.env` file inside the `server` directory.
+
+Example:
+
+```env
+PORT=5000
+NODE_ENV=development
+MONGODB_URI=your_mongodb_connection_string
+CLIENT_URL=http://localhost:5173
+```
+
+Replace the database connection string with your own MongoDB connection string. Never upload your actual `.env` file or database password to GitHub.
+
+### Step 4: Start the backend
+
+From the `server` directory:
+
+```bash
+npm run dev
+```
+
+The backend should run at:
+
+`http://localhost:5000`
+
+### Step 5: Install frontend dependencies
+
+Open another terminal:
+
+```bash
+cd client
+npm install
+```
+
+### Step 6: Start the frontend
+
+From the `client` directory:
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed by Vite, usually:
+
+`http://localhost:5173`
+
+Keep both frontend and backend terminals running while using the application.
+
+## 9. Testing and Verification
+
+The following application operations were manually verified:
+
+- Creating a job application.
+- Viewing saved application records.
+- Updating an application.
+- Deleting an application.
+- Refreshing the application and checking data persistence.
+- Checking form validation.
+- Searching and filtering applications.
+- Checking dashboard statistics after adding and deleting records.
+
+**Automated tests:** Not executed yet. The test commands and automated test results have therefore not been reported as passed.
+
+## 10. AI-Assisted Development — Code0
+
+Code0, the VS Code AI coding extension, was used to analyze the existing CareerTrack project architecture.
+
+The completed architecture analysis is documented in three related parts:
+
+### Activity 1 — Frontend and Backend Architecture Analysis
+
+**Objective:** Understand the overall project structure and responsibilities of the frontend and backend.
+
+**Areas analyzed:**
+- React and Vite frontend structure.
+- Express and Node.js backend structure.
+- Main application entry points.
+- Components, pages, services, controllers, and routes.
+- Communication between frontend and backend.
+
+**Outcome:** Obtained a structured understanding of the project architecture and the responsibilities of its main folders and files.
+
+### Activity 2 — REST API and Request Flow Analysis
+
+**Objective:** Understand how frontend requests are handled by the backend.
+
+**Areas analyzed:**
+- Available REST API endpoints.
+- HTTP methods and their purposes.
+- Axios-based API communication.
+- Express route handling.
+- Middleware and controller responsibilities.
+- Request and response flow.
+
+**Outcome:** Understood how the application performs CRUD operations through REST APIs and how frontend requests reach the database.
+
+### Activity 3 — Database and Application Workflow Analysis
+
+**Objective:** Understand how application data is structured, stored, and retrieved.
+
+**Areas analyzed:**
+- MongoDB database integration.
+- Mongoose application model and schema.
+- Data validation.
+- Application creation and update workflow.
+- Data retrieval and deletion.
+- Dashboard statistics and database interaction.
+
+**Outcome:** Gained an understanding of how application records are stored and managed and how database operations support the dashboard.
+
+### AI Development Experience
+
+Using AI-assisted development tools helped in understanding the existing codebase, identifying the responsibilities of different modules, and examining how the frontend, backend, and database interact.
+
+The architecture analysis also helped improve my understanding of the complete MERN application workflow.
+
+## 11. Current Limitations and Future Improvements
+
+Possible improvements for future versions include:
+
+- User authentication and authorization.
+- Pagination for large application lists.
+- More advanced dashboard analytics.
+- Application status history.
+- Additional automated test coverage.
+- Deployment to a cloud hosting platform.
+
+## 12. Current Project Status
+
+| Item | Status |
+|---|---|
+| MERN application development | Completed |
+| MongoDB connection | Configured |
+| CRUD functionality | Manually verified |
+| Search and filtering | Manually verified |
+| Dashboard | Manually verified |
+| Automated test execution | Not performed |
+| GitHub repository | Public |
+| Deployment | Planned after assessment submission |
+
+## 13. Author
+
+**Developed by:** Yashika Panda
+
+**GitHub:** https://github.com/yashikapanda
+
+---
+
+*CareerTrack — Simplifying Job Application Management.*
